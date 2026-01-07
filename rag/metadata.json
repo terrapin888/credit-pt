@@ -1,0 +1,7 @@
+{
+  "total_strategies": 20,
+  "embedding_model": "snunlp/KR-SBERT-V40K-klueNLI-augSTS",
+  "embedding_dimension": 768,
+  "collection_name": "credit_recovery_strategies",
+  "created_at": "2025-11-27 16:53:14.816146"
+}

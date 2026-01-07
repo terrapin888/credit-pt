@@ -1,0 +1,36 @@
+{
+  "model_type": "XGBRegressor (Korean Credit Scoring)",
+  "training_strategy": "Kaggle Real Data + Korean Reweighted Target",
+  "data_source": "Kaggle Credit Score Classification",
+  "target_reweighting": {
+    "\uc5f0\uccb4/\uc0c1\ud658\uc774\ub825": "30% (NICE 28.4%, KCB 31%)",
+    "\uce74\ub4dc\uc0ac\uc6a9\ub960": "27% (\uc2e0\uc6a9\ud615\ud0dc \uc77c\ubd80)",
+    "\ubd80\ucc44\ube44\uc728": "24%",
+    "\ub300\ucd9c\uae08\ub9ac": "5% (\uac00\uc911\uce58 \uac10\uc18c)"
+  },
+  "features": [
+    "total_debt",
+    "monthly_payment",
+    "debt_ratio",
+    "avg_card_usage_rate",
+    "total_overdue_count",
+    "loan_count",
+    "card_count",
+    "max_loan_rate",
+    "type_of_loan",
+    "credit_history_age"
+  ],
+  "target_range": [
+    1,
+    1000
+  ],
+  "validation_mae": 16.683563232421875,
+  "validation_rmse": 24.61040920445935,
+  "validation_r2": 0.8368858695030212,
+  "test_mae": 15.738068580627441,
+  "test_rmse": 23.631367466152113,
+  "test_r2": 0.8331229090690613,
+  "train_samples": 7500,
+  "val_samples": 2500,
+  "test_samples": 2500
+}

@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database (v0.4.0 추가)
+  postgres:
+    image: postgres:16-alpine
+    container_name: credit-pt-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-credit_pt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-credit_pt_password}
+      POSTGRES_DB: ${POSTGRES_DB:-credit_pt_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-credit_pt}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - credit-pt-network
+
+  # MCP Server
+  credit-pt-mcp:
+    build: .
+    image: credit-pt-mcp
+    container_name: credit-pt-mcp
+    stdin_open: true
+    tty: true
+    environment:
+      # Database (v0.4.0 추가)
+      - USE_POSTGRES=${USE_POSTGRES:-false}
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-credit_pt}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-credit_pt_password}
+      - POSTGRES_DB=${POSTGRES_DB:-credit_pt_db}
+      # Application
+      - USE_MOCK_DATA=true
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # 코드 변경시 자동 반영 (개발용)
+      - ./src:/app/src
+      - ./run_server.py:/app/run_server.py
+      # SQLite 데이터 (이중화 모드용)
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - credit-pt-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  credit-pt-network:
+    driver: bridge

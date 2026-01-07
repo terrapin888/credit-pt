@@ -1,0 +1,46 @@
+# Environment variables (보안)
+.env
+
+# Claude local settings
+.claude/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Type checker / Linter cache
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large files (PPT 등)
+*.pptx
+*.ppt
+
+# Embedding model (auto-download from HuggingFace)
+rag/embedding_model/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/

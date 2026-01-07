@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+
+# 환경 설정
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# 로그 및 데이터
+logs/
+*.log
+data/
+*.db
+
+# 테스트 캐시 (테스트 파일은 포함)
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 문서 (README는 포함)
+docs/
+*.md
+!README.md
+
+# Docker 설정 파일
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 기타
+.DS_Store
+Thumbs.db
+
+# 백업 파일
+*.backup
